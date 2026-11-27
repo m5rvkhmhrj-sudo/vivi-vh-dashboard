@@ -1,4 +1,4 @@
-const CACHE = 'vivi-v17';
+const CACHE = 'vivi-v18';
 const ASSETS = [
   './',
   './index.html',

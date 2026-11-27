@@ -148,7 +148,7 @@
         var hidden = overflow && e >= 2;
         var tag = ev.apple ? 'span' : 'button';
         cell += '<' + tag + (ev.apple ? '' : ' type="button"') +
-          ' class="cal-event' + (hidden ? ' is-overflow' : '') + (ev.apple ? ' is-apple" title="From her Apple Calendar' : '') +
+          ' class="cal-event' + (hidden ? ' is-overflow' : '') + (ev.apple ? ' is-apple" title="From your Apple Calendar' : '') +
           '" data-id="' + escapeHtml(ev.id) +
           '" style="--ev:' + escapeHtml(ev.color || COLORS[0]) + '">' +
           (ev.time ? '<span class="cal-event-time">' + formatTime(ev.time) + '</span> ' : '') +
@@ -415,7 +415,7 @@
           '<button type="submit" class="btn-primary">Done</button>' +
           '</div>';
       } else {
-        html += '<p>Show her Apple Calendar here too. On her iPhone: open Calendar, tap Calendars, tap the small (i) next to her calendar, turn on Public Calendar, tap Share Link, copy it, and paste it below.</p>' +
+        html += '<p>Show your Apple Calendar here too. Do this on your iPhone: open the Calendar app, tap Calendars at the bottom, tap the small (i) next to your calendar, turn on Public Calendar, tap Share Link, then tap Copy. Come back here, paste it in the box below, and tap Connect. You only do this once and it shows on your computer too.</p>' +
           '<div class="field"><label for="applecal-url">Calendar link</label>' +
           '<input type="url" id="applecal-url" placeholder="webcal://p12-caldav.icloud.com/published/…" autocomplete="off"></div>';
         if (status === 'error') html += '<p class="applecal-status is-error">That link did not work. Make sure it is the iCloud Public Calendar link.</p>';
