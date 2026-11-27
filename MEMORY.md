@@ -1,5 +1,18 @@
 # Vivi Memory — evolves every prompt
 
+## 2026-11-27 — setup steps texted to Vicki (plane worksheet item 8)
+- Her complaints: email 11/5 + text 11/20 asking how to sync calendar & contacts (feature shipped 10/27, she never got steps). Also 10/21 text asked about a meeting + Google storage fees (NOT handled, flag to Bill).
+- Fix: setup dialog + contacts hint said "her iPhone" (written at Bill, not her). Reworded to "your", exact taps (Save to Files, tap Connect). sw v18, commit d0ac0ea, LIVE. Verified live desktop + iPhone emulation: new text, .vcf import, bad-link reject, 0 JS errors. Worker /ics reaches iCloud (real public link untested, none available).
+- Texted her the steps 11/27 per Bill's script ("hope you had" Thanksgiving since it was 11/26). Waiting on her to do both steps.
+
+## 2026-10-27 — Apple Calendar + Contacts app connections
+- Bill: "connect contacts to mrs heises dashboard ... her contacts app and apple calendar app". Mrs. Heise = Vicki. Shipped all 3 pieces, LIVE (sw v17, commit 719bb20).
+- CONTACTS TAB (new, between Care and Projects): synced address book at Store.get().contacts. Search by name, manual add/edit/delete (reuses care contact dialog — store routes person 'book' to data.contacts), and "Import from Contacts app" = .vcf file import (iPhone: Contacts > Lists > hold All Contacts > Export). parseVcf in notes.js (FN/N, first TEL, first EMAIL, ORG→role). Import dedupes by case-insensitive name: fills/refreshes fields on match, adds the rest, never deletes. Safe to re-import.
+- APPLE CALENDAR FEED (read-only layer): Calendar tab has "Apple Calendar" button → dialog to paste her iCloud PUBLIC calendar link (iPhone: Calendar > Calendars > (i) > Public Calendar > Share Link). URL stored in Store.appleCalUrl (syncs to both devices); each device fetches the feed itself via new /ics route on vivi-sync worker (icloud.com-only CORS proxy, 5-min edge cache; deployed version 29bdaf17). applecal.js parses ICS (simple RRULE daily/weekly/monthly/yearly + INTERVAL/UNTIL/COUNT, EXDATE, window -2..+18 months, TZID = wall time, Z = local), caches in localStorage vivi-applecal-v1, refetches when >30 min stale or URL changes. Events render NAVY, non-clickable (span/div, "Apple Calendar" tag in agenda) — edited only in her Calendar app.
+- ADD TO IPHONE: event editor (existing events) has "Add to iPhone" → downloads .ics (floating local time, repeat → RRULE, notes → DESCRIPTION); opening it on iPhone/Dell adds to Apple Calendar.
+- NOT live-synced contacts: no way to read the Contacts app from a web page without storing her Apple password server-side. Re-import is the refresh.
+- Vicki setup needed (Bill or her): 1) paste public calendar link in the Apple Calendar dialog once, 2) export contacts .vcf and import. Neither done yet as of ship.
+
 ## 2026-07-28 — contact row overlap + edit dialog (Vicki round 2)
 - Vicki (with phone screenshot): role text overlapped phone number on phone; inline edit form "didn't pop up" on phone (it opened but looked like the add form, not a popup).
 - Overlap root cause: .contact-role had flex:1 + min-width:0 → shrank to zero, text bled under phone. Fixed: rows restructured to .contact-info (flex-wrap, name/role/phone/email wrap freely) + .contact-actions (Edit, ×). Overlap regression test at 390px with her exact contacts.
